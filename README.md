@@ -142,17 +142,21 @@ using AvaranFlow.Sinks.File;
 using System;
 
 // Configure in-memory buffering, aggregation window, and sinks
-var options = AvaranFlowOptions.CreateDefault();
-options.EnableAsyncDispatch = true;
-options.BufferCapacity = 5000;
-options.OverflowPolicy = QueueOverflowPolicy.DropOldest;
-options.AggregationWindow = TimeSpan.FromMinutes(1);
+AvaranFlow.Core.AvaranFlow.Configure(options =>
+{
+    options.EnableAsyncDispatch = true;
+    options.BufferCapacity = 5000;
+    options.OverflowPolicy = QueueOverflowPolicy.DropOldest;
+    options.AggregationWindow = TimeSpan.FromMinutes(1);
 
-// Register sinks with automatic fallback
-options.RegisterSink(new ConsoleSink());
-options.RegisterSink(new FileSink("logs/exceptions.log", maxFileSizeMb: 20));
-
-AvaranFlow.Core.ExceptionMaster.Configure(options);
+    // Register sinks with automatic fallback
+    options.Sinks.Add(new ConsoleSink());
+    options.Sinks.Add(new FileSink(new FileSinkOptions
+    {
+        LogDirectory = "logs",
+        MaxFileSizeBytes = 20 * 1024 * 1024
+    }));
+});
 
 // Capture exceptions anywhere in your application:
 try
@@ -162,7 +166,7 @@ try
 catch (Exception ex)
 {
     // Thread-safe, non-blocking, storm-deduplicated logging
-    AvaranFlow.Core.ExceptionMaster.Log(ex);
+    AvaranFlow.Core.AvaranFlow.Log(ex);
 }
 ```
 
@@ -186,8 +190,8 @@ Alerting.Initialize(builder =>
     // Register a 5-minute cooldown suppression policy per exception key
     builder.RegisterSuppressionPolicy(new SuppressionPolicy(
         policyId: "cooldown-5m",
-        dimension: SuppressionDimension.ExceptionKey,
-        duration: TimeSpan.FromMinutes(5)));
+        cooldownPeriod: TimeSpan.FromMinutes(5),
+        dimension: SuppressionDimension.ExceptionKey));
 
     // Register an alert rule
     builder.AddRule(new AlertRule(
