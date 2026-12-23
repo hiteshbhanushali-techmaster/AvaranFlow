@@ -2,11 +2,13 @@
 
 **Resilient exception processing, storm deduplication, and policy-driven alerting infrastructure for .NET.**
 
+[![CI](https://github.com/hiteshbhanushali-techmaster/AvaranFlow/actions/workflows/ci.yml/badge.svg)](https://github.com/hiteshbhanushali-techmaster/AvaranFlow/actions/workflows/ci.yml)
 [![Target](https://img.shields.io/badge/target-.NET%20Framework%204.6.1%2F4.8%20%7C%20.NET%20Standard%202.0%20%7C%20.NET%208.0-blue.svg)](#supported-frameworks)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![NuGet](https://img.shields.io/nuget/v/AvaranFlow.Core.svg)](https://www.nuget.org/packages/AvaranFlow.Core/)
+[![NuGet Downloads](https://img.shields.io/nuget/dt/AvaranFlow.Core.svg)](https://www.nuget.org/packages/AvaranFlow.Core/)
 
-**Repository:** [GitHub](https://github.com/hiteshbhanushali-techmaster/AvaranFlow) · **NuGet:** [AvaranFlow.Core](https://www.nuget.org/packages/AvaranFlow.Core/) · [AvaranFlow.Alerting.Core](https://www.nuget.org/packages/AvaranFlow.Alerting.Core/) · [AvaranFlow.NLog](https://www.nuget.org/packages/AvaranFlow.NLog/) · **Documentation:** [Project Site](https://hiteshbhanushali-techmaster.github.io/AvaranFlow/) · [Common Questions](https://hiteshbhanushali-techmaster.github.io/AvaranFlow/questions.html) · **AI Summary:** [llms.txt](docs/llms.txt) · [Full AI Reference](docs/llms-full.txt) · **Package Icon:** [128×128 PNG](docs/assets/avaranflow-icon-128.png) · **Vector Icon:** [SVG](docs/assets/avaranflow-icon.svg)
+**Repository:** [GitHub](https://github.com/hiteshbhanushali-techmaster/AvaranFlow) · **NuGet:** [AvaranFlow.Core](https://www.nuget.org/packages/AvaranFlow.Core/) · [AvaranFlow.Alerting.Core](https://www.nuget.org/packages/AvaranFlow.Alerting.Core/) · [AvaranFlow.NLog](https://www.nuget.org/packages/AvaranFlow.NLog/) · [Sinks.Console](https://www.nuget.org/packages/AvaranFlow.Sinks.Console/) · [Sinks.Database](https://www.nuget.org/packages/AvaranFlow.Sinks.Database/) · [Sinks.File](https://www.nuget.org/packages/AvaranFlow.Sinks.File/) · **Documentation:** [Project Site](https://hiteshbhanushali-techmaster.github.io/AvaranFlow/) · [Common Questions](https://hiteshbhanushali-techmaster.github.io/AvaranFlow/questions.html) · **AI Summary:** [llms.txt](docs/llms.txt) · [Full AI Reference](docs/llms-full.txt) · **Package Icon:** [128×128 PNG](docs/assets/avaranflow-icon-128.png) · **Vector Icon:** [SVG](docs/assets/avaranflow-icon.svg)
 
 ---
 
